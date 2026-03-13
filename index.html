@@ -82,6 +82,15 @@
     text-transform: uppercase;
   }
 
+  .label-optional {
+    font-size: 11px;
+    font-weight: 400;
+    color: #3a3a55;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-left: 6px;
+  }
+
   .input-wrap {
     position: relative;
     margin-bottom: 20px;
@@ -102,10 +111,7 @@
   }
 
   input[type="url"]::placeholder { color: #3a3a55; }
-
-  input[type="url"]:focus {
-    border-color: #0077b5;
-  }
+  input[type="url"]:focus { border-color: #0077b5; }
 
   .clear-btn {
     position: absolute;
@@ -127,6 +133,37 @@
   }
 
   .clear-btn.visible { display: flex; }
+
+  .textarea-wrap {
+    margin-bottom: 20px;
+  }
+
+  textarea {
+    width: 100%;
+    background: #0a0a0f;
+    border: 1.5px solid #2a2a3d;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 14px;
+    color: #e8e8f0;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    resize: none;
+    height: 120px;
+    line-height: 1.6;
+  }
+
+  textarea::placeholder { color: #3a3a55; }
+  textarea:focus { border-color: #0077b5; }
+
+  .char-count {
+    font-size: 11px;
+    color: #3a3a55;
+    text-align: right;
+    margin-top: 6px;
+  }
 
   button[type="submit"] {
     width: 100%;
@@ -159,7 +196,6 @@
     transform: none;
   }
 
-  /* STATES */
   .state {
     display: none;
     flex-direction: column;
@@ -208,7 +244,6 @@
     -webkit-appearance: none;
   }
 
-  /* Spinner */
   .spinner {
     width: 20px;
     height: 20px;
@@ -257,6 +292,17 @@
       <button class="clear-btn" id="clearBtn" type="button" onclick="clearInput()">✕</button>
     </div>
 
+    <label for="textInput">Texto del post <span class="label-optional">opcional — pega el contenido si es un post de LinkedIn</span></label>
+    <div class="textarea-wrap">
+      <textarea
+        id="textInput"
+        placeholder="Pega aquí el texto completo del post para mejorar la calidad del contenido generado..."
+        autocorrect="off"
+        spellcheck="false"
+      ></textarea>
+      <div class="char-count" id="charCount">0 caracteres</div>
+    </div>
+
     <button type="submit" id="submitBtn" onclick="sendToMake()" disabled>
       Enviar a Make
     </button>
@@ -288,11 +334,18 @@
   const input = document.getElementById('urlInput');
   const clearBtn = document.getElementById('clearBtn');
   const submitBtn = document.getElementById('submitBtn');
+  const textInput = document.getElementById('textInput');
+  const charCount = document.getElementById('charCount');
 
   input.addEventListener('input', () => {
     const val = input.value.trim();
     clearBtn.classList.toggle('visible', val.length > 0);
     submitBtn.disabled = val.length === 0;
+  });
+
+  textInput.addEventListener('input', () => {
+    const len = textInput.value.length;
+    charCount.textContent = len > 0 ? `${len} caracteres` : '0 caracteres';
   });
 
   // Auto-paste on focus if clipboard has a URL
@@ -332,6 +385,7 @@
 
     const payload = {
       linkedin_url: url,
+      post_texto: textInput.value.trim(),
       timestamp: new Date().toISOString()
     };
 
@@ -356,6 +410,8 @@
 
   function resetForm() {
     input.value = '';
+    textInput.value = '';
+    charCount.textContent = '0 caracteres';
     submitBtn.disabled = true;
     submitBtn.innerHTML = 'Enviar a Make';
     clearBtn.classList.remove('visible');
