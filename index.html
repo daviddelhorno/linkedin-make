@@ -55,10 +55,7 @@
     flex-shrink: 0;
   }
 
-  .logo-text {
-    display: flex;
-    flex-direction: column;
-  }
+  .logo-text { display: flex; flex-direction: column; }
 
   .logo-title {
     font-size: 16px;
@@ -67,10 +64,7 @@
     line-height: 1.2;
   }
 
-  .logo-sub {
-    font-size: 12px;
-    color: #6b6b8a;
-  }
+  .logo-sub { font-size: 12px; color: #6b6b8a; }
 
   label {
     display: block;
@@ -89,6 +83,35 @@
     text-transform: none;
     letter-spacing: 0;
     margin-left: 6px;
+  }
+
+  .textarea-wrap { margin-bottom: 20px; }
+
+  textarea {
+    width: 100%;
+    background: #0a0a0f;
+    border: 1.5px solid #2a2a3d;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 14px;
+    color: #e8e8f0;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    resize: none;
+    height: 100px;
+    line-height: 1.6;
+  }
+
+  textarea::placeholder { color: #3a3a55; }
+  textarea:focus { border-color: #0077b5; }
+
+  .char-count {
+    font-size: 11px;
+    color: #3a3a55;
+    text-align: right;
+    margin-top: 6px;
   }
 
   .input-wrap {
@@ -134,37 +157,6 @@
 
   .clear-btn.visible { display: flex; }
 
-  .textarea-wrap {
-    margin-bottom: 20px;
-  }
-
-  textarea {
-    width: 100%;
-    background: #0a0a0f;
-    border: 1.5px solid #2a2a3d;
-    border-radius: 14px;
-    padding: 16px;
-    font-size: 14px;
-    color: #e8e8f0;
-    font-family: 'Inter', sans-serif;
-    outline: none;
-    transition: border-color 0.2s;
-    -webkit-appearance: none;
-    resize: none;
-    height: 120px;
-    line-height: 1.6;
-  }
-
-  textarea::placeholder { color: #3a3a55; }
-  textarea:focus { border-color: #0077b5; }
-
-  .char-count {
-    font-size: 11px;
-    color: #3a3a55;
-    text-align: right;
-    margin-top: 6px;
-  }
-
   button[type="submit"] {
     width: 100%;
     background: #0077b5;
@@ -184,10 +176,7 @@
     gap: 8px;
   }
 
-  button[type="submit"]:active {
-    background: #005f8e;
-    transform: scale(0.98);
-  }
+  button[type="submit"]:active { background: #005f8e; transform: scale(0.98); }
 
   button[type="submit"]:disabled {
     background: #1a2a3d;
@@ -217,18 +206,8 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
-  .state-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 8px;
-  }
-
-  .state-msg {
-    font-size: 14px;
-    color: #6b6b8a;
-    line-height: 1.6;
-  }
+  .state-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .state-msg { font-size: 14px; color: #6b6b8a; line-height: 1.6; }
 
   .state-again {
     margin-top: 24px;
@@ -273,17 +252,28 @@
     <div class="logo">
       <div class="logo-icon">in</div>
       <div class="logo-text">
-        <div class="logo-title">Captura de Post</div>
+        <div class="logo-title">Generador de Posts</div>
         <div class="logo-sub">LinkedIn → Make → Airtable</div>
       </div>
     </div>
 
-    <label for="urlInput">URL del post</label>
+    <label for="temaInput">Tema del post</label>
+    <div class="textarea-wrap">
+      <textarea
+        id="temaInput"
+        placeholder="Ej: rentas recurrentes en inversión inmobiliaria a largo plazo, impacto de los tipos de interés en el mercado residencial..."
+        autocorrect="off"
+        spellcheck="false"
+      ></textarea>
+      <div class="char-count" id="charCount">0 caracteres</div>
+    </div>
+
+    <label for="urlInput">URL de referencia <span class="label-optional">opcional</span></label>
     <div class="input-wrap">
       <input
         type="url"
         id="urlInput"
-        placeholder="https://www.linkedin.com/feed/..."
+        placeholder="https://..."
         autocomplete="off"
         autocorrect="off"
         autocapitalize="none"
@@ -292,22 +282,11 @@
       <button class="clear-btn" id="clearBtn" type="button" onclick="clearInput()">✕</button>
     </div>
 
-    <label for="textInput">Texto del post <span class="label-optional">opcional — pega el contenido si es un post de LinkedIn</span></label>
-    <div class="textarea-wrap">
-      <textarea
-        id="textInput"
-        placeholder="Pega aquí el texto completo del post para mejorar la calidad del contenido generado..."
-        autocorrect="off"
-        spellcheck="false"
-      ></textarea>
-      <div class="char-count" id="charCount">0 caracteres</div>
-    </div>
-
     <button type="submit" id="submitBtn" onclick="sendToMake()" disabled>
-      Enviar a Make
+      Generar post
     </button>
 
-    <p class="hint">Copia el link del post en LinkedIn<br>y pégalo arriba</p>
+    <p class="hint">Describe el tema y Make generará el post</p>
   </div>
 
   <!-- SUCCESS VIEW -->
@@ -315,7 +294,7 @@
     <div class="state-icon">✅</div>
     <div class="state-title">¡Enviado!</div>
     <div class="state-msg">Make ya está procesando el post.<br>En unos segundos tendrás tu borrador en Airtable.</div>
-    <button class="state-again" onclick="resetForm()">Enviar otro</button>
+    <button class="state-again" onclick="resetForm()">Generar otro</button>
   </div>
 
   <!-- ERROR VIEW -->
@@ -331,39 +310,39 @@
 <script>
   const WEBHOOK_URL = "https://hook.eu1.make.com/ivpn2uxafel3dlnw6p7rbjgzpttalkqf";
 
-  const input = document.getElementById('urlInput');
+  const temaInput = document.getElementById('temaInput');
+  const urlInput = document.getElementById('urlInput');
   const clearBtn = document.getElementById('clearBtn');
   const submitBtn = document.getElementById('submitBtn');
-  const textInput = document.getElementById('textInput');
   const charCount = document.getElementById('charCount');
 
-  input.addEventListener('input', () => {
-    const val = input.value.trim();
-    clearBtn.classList.toggle('visible', val.length > 0);
-    submitBtn.disabled = val.length === 0;
+  temaInput.addEventListener('input', () => {
+    const len = temaInput.value.trim().length;
+    charCount.textContent = len > 0 ? `${len} caracteres` : '0 caracteres';
+    submitBtn.disabled = len === 0;
   });
 
-  textInput.addEventListener('input', () => {
-    const len = textInput.value.length;
-    charCount.textContent = len > 0 ? `${len} caracteres` : '0 caracteres';
+  urlInput.addEventListener('input', () => {
+    const val = urlInput.value.trim();
+    clearBtn.classList.toggle('visible', val.length > 0);
   });
 
   // Auto-paste on focus if clipboard has a URL
-  input.addEventListener('focus', async () => {
-    if (input.value.trim()) return;
+  urlInput.addEventListener('focus', async () => {
+    if (urlInput.value.trim()) return;
     try {
       const text = await navigator.clipboard.readText();
       if (text.startsWith('http')) {
-        input.value = text;
-        input.dispatchEvent(new Event('input'));
+        urlInput.value = text;
+        urlInput.dispatchEvent(new Event('input'));
       }
     } catch(e) {}
   });
 
   function clearInput() {
-    input.value = '';
-    input.dispatchEvent(new Event('input'));
-    input.focus();
+    urlInput.value = '';
+    urlInput.dispatchEvent(new Event('input'));
+    urlInput.focus();
   }
 
   function show(viewId) {
@@ -377,15 +356,15 @@
   }
 
   async function sendToMake() {
-    const url = input.value.trim();
-    if (!url) return;
+    const tema = temaInput.value.trim();
+    if (!tema) return;
 
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<div class="spinner"></div>';
 
     const payload = {
-      linkedin_url: url,
-      post_texto: textInput.value.trim(),
+      post_tema: tema,
+      linkedin_url: urlInput.value.trim() || '',
       timestamp: new Date().toISOString()
     };
 
@@ -409,14 +388,14 @@
   }
 
   function resetForm() {
-    input.value = '';
-    textInput.value = '';
+    temaInput.value = '';
+    urlInput.value = '';
     charCount.textContent = '0 caracteres';
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Enviar a Make';
+    submitBtn.innerHTML = 'Generar post';
     clearBtn.classList.remove('visible');
     show('formView');
-    setTimeout(() => input.focus(), 100);
+    setTimeout(() => temaInput.focus(), 100);
   }
 </script>
 
